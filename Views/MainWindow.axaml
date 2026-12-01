@@ -1,0 +1,159 @@
+﻿<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:vm="using:Archipelago_Link_Tester.ViewModels"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        mc:Ignorable="d" d:DesignWidth="1056" d:DesignHeight="292"
+        x:Class="Archipelago_Link_Tester.Views.MainWindow"
+        x:DataType="vm:MainViewModel"
+        Icon="/Assets/icon.ico"
+        Title="Archipelago Link Tester"
+        Width="1056"
+        Height="584"
+        MinWidth="1056"
+        MinHeight="292">
+
+    <Design.DataContext>
+        <!-- This only sets the DataContext for the previewer in an IDE,
+             to set the actual DataContext for runtime, set the DataContext property in code (look at App.axaml.cs) -->
+        <vm:MainViewModel />
+    </Design.DataContext>
+    <Grid>
+        <Grid Margin="78, 0, 0, 0" x:Name="UI_ConnectionSettings">
+            <!-- Connection Settings -->
+            <StackPanel>
+                <Grid>
+                    <Label Margin="10" HorizontalAlignment="Left">Server Address</Label>
+                    <Label Margin="10" FontStyle="Italic" HorizontalAlignment="Right">Address of the Archipelago server to connect to.</Label>
+                </Grid>
+                <Grid Margin="10, 0">
+                    <TextBox x:Name="TextBox_Connection_Address" Grid.Row="0" Grid.Column="0" TextChanged="UpdateServerAddress"/>
+                </Grid>
+                <Grid>
+                    <Label Margin="10" HorizontalAlignment="Left">Slot Name</Label>
+                    <Label Margin="10" FontStyle="Italic" HorizontalAlignment="Right">Name of the slot on the server to connect to.</Label>
+                </Grid>
+                <Grid Margin="10, 0">
+                    <TextBox x:Name="TextBox_Connection_Slot" Grid.Row="0" Grid.Column="0" TextChanged="UpdateSlotName"/>
+                </Grid>
+                <Grid>
+                    <Label Margin="10" HorizontalAlignment="Left">Password</Label>
+                    <Label Margin="10" FontStyle="Italic" HorizontalAlignment="Right">Server password (optional).</Label>
+                </Grid>
+                <Grid Margin="10, 0">
+                    <TextBox x:Name="TextBox_Connection_Password" Grid.Row="0" Grid.Column="0" TextChanged="UpdatePassword"/>
+                </Grid>
+            </StackPanel>
+            <Button Margin="10" VerticalAlignment="Bottom" HorizontalAlignment="Stretch" HorizontalContentAlignment="Center" Click="Connect">Connect</Button>
+        </Grid>
+        
+        <!-- DeathLink -->
+        <Grid Margin="78, 0, 0, 0" x:Name="UI_DeathLink" IsVisible="False" IsEnabled="False">
+            <StackPanel>
+                <Grid>
+                    <Label Margin="10" HorizontalAlignment="Left">Cause</Label>
+                    <Label Margin="10" FontStyle="Italic" HorizontalAlignment="Right">The cause for the sent DeathLink.</Label>
+                </Grid>
+                <Grid Margin="10, 0">
+                    <TextBox x:Name="TextBox_DeathLink_Cause" Grid.Row="0" Grid.Column="0"/>
+                </Grid>
+                <Grid>
+                    <CheckBox x:Name="CheckBox_DeathLink_Null" Margin="10" HorizontalAlignment="Left" IsCheckedChanged="DeathLinkNullToggle">Null Cause</CheckBox>
+                    <Label Margin="10, 15, 10, 0" FontStyle="Italic" HorizontalAlignment="Right">Whether this DeathLink's cause should be set to null, as some games may not handle that (or an empty cause string) well.</Label>
+                </Grid>
+            </StackPanel>
+            <Button Margin="10" VerticalAlignment="Bottom" HorizontalAlignment="Stretch" HorizontalContentAlignment="Center" Click="SendDeathLink">Send DeathLink Packet</Button>
+        </Grid>
+
+        <!-- RingLink -->
+        <Grid Margin="78, 0, 0, 0" x:Name="UI_RingLink" IsVisible="False" IsEnabled="False">
+            <StackPanel>
+                <Grid>
+                    <Label Margin="10" HorizontalAlignment="Left">Ring Quantity</Label>
+                    <Label Margin="10" FontStyle="Italic" HorizontalAlignment="Right">The amount of Rings to send (or take if negative).</Label>
+                </Grid>
+                <Grid Margin="10, 0">
+                    <NumericUpDown x:Name="Numeric_RingLink_Count" Grid.Row="0" Grid.Column="0" FormatString="N0" ParsingNumberStyle="Integer" Value="0"/>
+                </Grid>
+            </StackPanel>
+            <Button Margin="10" VerticalAlignment="Bottom" HorizontalAlignment="Stretch" HorizontalContentAlignment="Center" Click="SendRingLink">Send RingLink Packet</Button>
+        </Grid>
+
+        <!-- TrapLink -->
+        <Grid Margin="78, 0, 0, 0" x:Name="UI_TrapLink" IsVisible="False" IsEnabled="False">
+            <StackPanel>
+                <Grid>
+                    <Label Margin="10" HorizontalAlignment="Left">Trap Name</Label>
+                    <Label Margin="10" FontStyle="Italic" HorizontalAlignment="Right">Name of the trap to attach to the TrapLink packet.</Label>
+                </Grid>
+                <Grid Margin="10, 0">
+                    <TextBox x:Name="TextBox_TrapLink_Name" Grid.Row="0" Grid.Column="0"/>
+                </Grid>
+            </StackPanel>
+            <Button Margin="10" VerticalAlignment="Bottom" HorizontalAlignment="Stretch" HorizontalContentAlignment="Center" Click="SendTrapLink">Send TrapLink Packet</Button>
+        </Grid>
+
+        <!-- DamageLink -->
+        <Grid Margin="78, 0, 0, 0" x:Name="UI_DamageLink" IsVisible="False" IsEnabled="False">
+            <StackPanel>
+                <Grid>
+                    <Label Margin="10" HorizontalAlignment="Left">Damage Amount</Label>
+                    <Label Margin="10" FontStyle="Italic" HorizontalAlignment="Right">How much damage to deal.</Label>
+                </Grid>
+                <Grid Margin="10, 0">
+                    <NumericUpDown x:Name="Numeric_DamageLink_Amount" Grid.Row="0" Grid.Column="0" FormatString="N0" ParsingNumberStyle="Integer" Value="0" Minimum="0"/>
+                </Grid>
+            </StackPanel>
+            <Button Margin="10" VerticalAlignment="Bottom" HorizontalAlignment="Stretch" HorizontalContentAlignment="Center" Click="SendDamageLink">Send DamageLink Packet</Button>
+        </Grid>
+        
+        <!-- KnockbackLink -->
+        <Grid Margin="78, 0, 0, 0" x:Name="UI_KnockbackLink" IsVisible="False" IsEnabled="False">
+            <StackPanel>
+                <Grid>
+                    <Label Margin="10" HorizontalAlignment="Left">Cause</Label>
+                    <Label Margin="10" FontStyle="Italic" HorizontalAlignment="Right">The cause for the sent Knockback.</Label>
+                </Grid>
+                <Grid Margin="10, 0">
+                    <TextBox x:Name="TextBox_KnockbackLink_Cause" Grid.Row="0" Grid.Column="0"/>
+                </Grid>
+                <Grid>
+                    <CheckBox x:Name="CheckBox_KnockbackLink_Null" Margin="10" HorizontalAlignment="Left">Null Cause</CheckBox>
+                    <Label Margin="10, 15, 10, 0" FontStyle="Italic" HorizontalAlignment="Right">Whether this KnockbackLink's cause should be set to null, as some games may not handle that (or an empty cause string) well.</Label>
+                </Grid>
+                <Grid>
+                    <Label Margin="10" HorizontalAlignment="Left">Knockback</Label>
+                    <Label Margin="10" FontStyle="Italic" HorizontalAlignment="Right">The Knockback to deal, in X, Y, Z order.</Label>
+                </Grid>
+                <Grid ShowGridLines="False" Margin="10, 0" 
+                      ColumnDefinitions="*, *, *"
+                      RowDefinitions="Auto, Auto, Auto">
+                    <NumericUpDown x:Name="Numeric_KnockbackLink_X" Grid.Row="0" Grid.Column="0" FormatString="N0" ParsingNumberStyle="Integer" Value="0"/>
+                    <NumericUpDown x:Name="Numeric_KnockbackLink_Y" Margin="10, 0, 0, 0" Grid.Row="0" Grid.Column="1" FormatString="N0" ParsingNumberStyle="Integer" Value="0"/>
+                    <NumericUpDown x:Name="Numeric_KnockbackLink_Z" Margin="10, 0, 0, 0" Grid.Row="0" Grid.Column="2" FormatString="N0" ParsingNumberStyle="Integer" Value="0"/>
+                </Grid>
+            </StackPanel>
+            <Button Margin="10" VerticalAlignment="Bottom" HorizontalAlignment="Stretch" HorizontalContentAlignment="Center" Click="SendKnockbackLink">Send KnockbackLink Packet</Button>
+        </Grid>
+
+        <!-- Packet Viewer -->
+        <Grid Margin="78, 0, 0, 0" x:Name="UI_BounceViewer" IsVisible="False" IsEnabled="False">
+            <ListBox x:Name="ListBox_Bounce_Viewer" AutoScrollToSelectedItem="True"></ListBox>
+        </Grid>
+
+        <!-- Side Bar -->
+        <Expander x:Name="UI_Sidebar" IsExpanded="False" ExpandDirection="Right" HorizontalAlignment="Stretch" VerticalAlignment="Stretch" IsEnabled="False">
+            <StackPanel HorizontalAlignment="Stretch">
+                <Button x:Name="Sidebar_ConnectionSettings" HorizontalAlignment="Stretch" Click="Sidebar_Button_Clicked">Connection Settings</Button>
+                <Separator/>
+                <Button x:Name="Sidebar_DeathLink" HorizontalAlignment="Stretch" Click="Sidebar_Button_Clicked">DeathLink</Button>
+                <Button x:Name="Sidebar_RingLink" HorizontalAlignment="Stretch" Click="Sidebar_Button_Clicked">RingLink</Button>
+                <Button x:Name="Sidebar_TrapLink" HorizontalAlignment="Stretch" Click="Sidebar_Button_Clicked">TrapLink</Button>
+                <Button x:Name="Sidebar_DamageLink" HorizontalAlignment="Stretch" Click="Sidebar_Button_Clicked">DamageLink</Button>
+                <Button x:Name="Sidebar_KnockbackLink" HorizontalAlignment="Stretch" Click="Sidebar_Button_Clicked">KnockbackLink</Button>
+                <Separator/>
+                <Button x:Name="Sidebar_Viewer" HorizontalAlignment="Stretch" Click="Sidebar_Button_Clicked">Bounce Packet Viewer</Button>
+            </StackPanel>
+        </Expander>
+    </Grid>
+</Window>
